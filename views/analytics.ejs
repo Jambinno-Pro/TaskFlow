@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analytics - TaskFlow</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                T
+            </div>
+
+            <span>
+                TaskFlow
+            </span>
+
+        </div>
+
+
+        <!-- WORKSPACE -->
+
+        <div class="workspace">
+
+            <div class="workspace-left">
+
+                <div class="workspace-icon">
+                    TF
+                </div>
+
+                <div class="workspace-name">
+                    My Workspace
+                </div>
+
+            </div>
+
+            <div class="workspace-arrow">
+                ▾
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-section">
+
+            <div class="nav-title">
+                Workspace
+            </div>
+
+
+            <a
+                href="/"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Home
+
+            </a>
+
+
+            <a
+                href="/#tasks"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                My Tasks
+
+            </a>
+
+
+            <a
+                href="/#tasks"
+                class="nav-link"
+            >
+
+                <span class="nav-icon">
+                    ♧
+                </span>
+
+                Inbox
+
+            </a>
+
+
+            <a
+                href="/analytics"
+                class="nav-link active"
+            >
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                Analytics
+
+            </a>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+
+        <div class="nav-section">
+
+            <div class="project-title">
+
+                <span>
+                    Projects
+                </span>
+
+                <a
+                    href="/projects/new"
+                    class="add-project"
+                    title="Add project"
+                >
+                    +
+                </a>
+
+            </div>
+
+
+            <% if (projects && projects.length > 0) { %>
+
+                <% projects.forEach(project => { %>
+
+                    <a
+                        href="/projects/<%= project._id %>"
+                        class="project"
+                    >
+
+                        <span
+                            class="project-dot"
+                            style="background: <%= project.color || '#5ee0a0' %>;"
+                        ></span>
+
+                        <%= project.name %>
+
+                    </a>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div
+                    class="project"
+                    style="color: #62706e;"
+                >
+                    No projects yet
+                </div>
+
+            <% } %>
+
+        </div>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="progress-title">
+
+                <span>
+                    Completion
+                </span>
+
+                <span>
+                    <%= completionRate %>%
+                </span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    style="width: <%= completionRate %>%;"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1>
+                        Analytics
+                    </h1>
+
+                    <p>
+                        Track your productivity and task progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             SUMMARY CARDS
+        =========================================== -->
+
+        <section class="analytics-stats">
+
+
+            <!-- TOTAL TASKS -->
+
+            <div class="analytics-stat">
+
+                <div class="analytics-stat-icon">
+                    ◉
+                </div>
+
+                <div>
+
+                    <span>
+                        Total Tasks
+                    </span>
+
+                    <strong>
+                        <%= totalTasks %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLETED -->
+
+            <div class="analytics-stat">
+
+                <div class="analytics-stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong>
+                        <%= completedTasks %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="analytics-stat">
+
+                <div class="analytics-stat-icon blue">
+                    ○
+                </div>
+
+                <div>
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <strong>
+                        <%= pendingTasks %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- OVERDUE -->
+
+            <div class="analytics-stat">
+
+                <div class="analytics-stat-icon red">
+                    !
+                </div>
+
+                <div>
+
+                    <span>
+                        Overdue
+                    </span>
+
+                    <strong>
+                        <%= overdueTasks %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             CHART / INSIGHTS GRID
+        =========================================== -->
+
+        <div class="analytics-grid">
+
+
+            <!-- ======================================
+                 COMPLETION
+            ======================================= -->
+
+            <section class="analytics-panel">
+
+                <div class="analytics-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Task Completion
+                        </h2>
+
+                        <p>
+                            Your overall completion progress.
+                        </p>
+
+                    </div>
+
+                    <strong class="percentage">
+                        <%= completionRate %>%
+                    </strong>
+
+                </div>
+
+
+                <!-- LARGE PROGRESS -->
+
+                <div class="large-progress">
+
+                    <div
+                        class="large-progress-fill"
+                        style="width: <%= completionRate %>%;"
+                    ></div>
+
+                </div>
+
+
+                <!-- COMPLETION DETAILS -->
+
+                <div class="completion-details">
+
+                    <div>
+
+                        <span>
+                            Completed
+                        </span>
+
+                        <strong>
+                            <%= completedTasks %>
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Remaining
+                        </span>
+
+                        <strong>
+                            <%= pendingTasks %>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 PRIORITY
+            ======================================= -->
+
+            <section class="analytics-panel">
+
+                <div class="analytics-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Tasks by Priority
+                        </h2>
+
+                        <p>
+                            Distribution of your tasks.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="priority-list">
+
+
+                    <!-- HIGH -->
+
+                    <div class="priority-row">
+
+                        <div class="priority-label">
+
+                            <span class="priority-dot high"></span>
+
+                            <span>
+                                High
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            <%= highPriority %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="priority-bar">
+
+                        <div
+                            class="priority-fill high"
+                            style="width: <%= totalTasks > 0 ? (highPriority / totalTasks) * 100 : 0 %>%;"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- MEDIUM -->
+
+                    <div class="priority-row">
+
+                        <div class="priority-label">
+
+                            <span class="priority-dot medium"></span>
+
+                            <span>
+                                Medium
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            <%= mediumPriority %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="priority-bar">
+
+                        <div
+                            class="priority-fill medium"
+                            style="width: <%= totalTasks > 0 ? (mediumPriority / totalTasks) * 100 : 0 %>%;"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- LOW -->
+
+                    <div class="priority-row">
+
+                        <div class="priority-label">
+
+                            <span class="priority-dot low"></span>
+
+                            <span>
+                                Low
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            <%= lowPriority %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="priority-bar">
+
+                        <div
+                            class="priority-fill low"
+                            style="width: <%= totalTasks > 0 ? (lowPriority / totalTasks) * 100 : 0 %>%;"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ==========================================
+             PRODUCTIVITY INSIGHTS
+        =========================================== -->
+
+        <section class="analytics-panel productivity-panel">
+
+            <div class="analytics-panel-header">
+
+                <div>
+
+                    <h2>
+                        Productivity Insights
+                    </h2>
+
+                    <p>
+                        A quick overview of your current productivity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="insights-grid">
+
+
+                <!-- COMPLETION RATE -->
+
+                <div class="insight-card">
+
+                    <span class="insight-label">
+                        Completion Rate
+                    </span>
+
+                    <strong>
+                        <%= completionRate %>%
+                    </strong>
+
+                    <p>
+                        of your tasks are completed.
+                    </p>
+
+                </div>
+
+
+                <!-- PENDING -->
+
+                <div class="insight-card">
+
+                    <span class="insight-label">
+                        Pending Tasks
+                    </span>
+
+                    <strong>
+                        <%= pendingTasks %>
+                    </strong>
+
+                    <p>
+                        tasks still need your attention.
+                    </p>
+
+                </div>
+
+
+                <!-- OVERDUE -->
+
+                <div class="insight-card">
+
+                    <span class="insight-label">
+                        Overdue
+                    </span>
+
+                    <strong>
+                        <%= overdueTasks %>
+                    </strong>
+
+                    <p>
+                        tasks have passed their due date.
+                    </p>
+
+                </div>
+
+
+                <!-- PROJECTS -->
+
+                <div class="insight-card">
+
+                    <span class="insight-label">
+                        Projects
+                    </span>
+
+                    <strong>
+                        <%= projects ? projects.length : 0 %>
+                    </strong>
+
+                    <p>
+                        projects are in your workspace.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             UPCOMING DEADLINES
+        =========================================== -->
+
+        <section class="analytics-panel upcoming-panel">
+
+            <div class="analytics-panel-header">
+
+                <div>
+
+                    <h2>
+                        Upcoming Deadlines
+                    </h2>
+
+                    <p>
+                        Your next tasks that need attention.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/#tasks"
+                    class="analytics-action"
+                >
+                    View Tasks
+                </a>
+
+            </div>
+
+
+            <% if (!upcomingTasks || upcomingTasks.length === 0) { %>
+
+
+                <!-- EMPTY -->
+
+                <div class="analytics-empty">
+
+                    <div class="analytics-empty-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        No upcoming deadlines
+                    </h3>
+
+                    <p>
+                        You don't have any pending tasks with upcoming due dates.
+                    </p>
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <!-- UPCOMING TASK LIST -->
+
+                <div class="upcoming-list">
+
+                    <% upcomingTasks.forEach(task => { %>
+
+                        <div class="upcoming-task">
+
+
+                            <div class="upcoming-task-left">
+
+                                <div class="upcoming-task-icon">
+                                    ✓
+                                </div>
+
+
+                                <div>
+
+                                    <h3>
+                                        <%= task.title %>
+                                    </h3>
+
+                                    <span>
+                                        <%= task.priority || "Normal" %> Priority
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="upcoming-date">
+
+                                <span>
+                                    Due
+                                </span>
+
+                                <strong>
+                                    <%= new Date(task.dueDate).toLocaleDateString() %>
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+
+            <% } %>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     MOBILE MENU
+=========================================== -->
+
+<script>
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+
+    if (mobileMenu && sidebar) {
+
+        mobileMenu.addEventListener(
+            "click",
+            function () {
+
+                sidebar.classList.toggle("open");
+
+            }
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

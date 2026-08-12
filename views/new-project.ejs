@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>New Project - TaskFlow</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101918;
+            color: white;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .card {
+            background: #192422;
+            border: 1px solid #30403d;
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #344542;
+            background: #111c1a;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #4ade80;
+            color: #07130e;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #22c55e;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div class="card">
+
+        <h1>Create New Project</h1>
+
+        <p class="subtitle">
+            Organize your work into a project.
+        </p>
+
+        <form action="/projects" method="POST">
+
+            <div class="form-group">
+
+                <label for="name">
+                    Project Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="e.g. Portfolio Website"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe your project..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="color">
+                    Project Color
+                </label>
+
+                <select id="color" name="color">
+
+                    <option value="#22c55e">
+                        Green
+                    </option>
+
+                    <option value="#3b82f6">
+                        Blue
+                    </option>
+
+                    <option value="#f59e0b">
+                        Orange
+                    </option>
+
+                    <option value="#ec4899">
+                        Pink
+                    </option>
+
+                    <option value="#8b5cf6">
+                        Purple
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit">
+                Create Project
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

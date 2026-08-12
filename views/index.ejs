@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TaskFlow</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    T
+                </div>
+
+                <span>
+                    TaskFlow
+                </span>
+
+            </div>
+
+
+            <!-- WORKSPACE -->
+
+            <div class="workspace">
+
+                <div class="workspace-left">
+
+                    <div class="workspace-icon">
+                        TF
+                    </div>
+
+                    <div class="workspace-name">
+                        My Workspace
+                    </div>
+
+                </div>
+
+                <div class="workspace-arrow">
+                    ▾
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="nav-section">
+
+                <div class="nav-title">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="/"
+                    class="nav-link active"
+                >
+                    <span class="nav-icon">
+                        ⌂
+                    </span>
+
+                    Home
+                </a>
+
+
+                <a
+                    href="#tasks"
+                    class="nav-link"
+                >
+                    <span class="nav-icon">
+                        ✓
+                    </span>
+
+                    My Tasks
+                </a>
+
+
+                <a
+                    href="#tasks"
+                    class="nav-link"
+                >
+                    <span class="nav-icon">
+                        ♧
+                    </span>
+
+                    Inbox
+                </a>
+
+<a
+    href="/analytics"
+    class="nav-link"
+>
+    <span class="nav-icon">
+        ◫
+    </span>
+
+    Analytics
+</a>
+
+            </div>
+
+
+            <!-- PROJECTS -->
+
+            <div class="nav-section">
+
+                <div class="project-title">
+
+                    <span>
+                        Projects
+                    </span>
+
+                    <a
+                        href="/projects/new"
+                        class="add-project"
+                        title="Add project"
+                    >
+                        +
+                    </a>
+
+                </div>
+
+
+                <% if (projects && projects.length > 0) { %>
+
+                    <% projects.forEach(project => { %>
+
+                        <a
+                            href="/projects/<%= project._id %>"
+                            class="project"
+                        >
+
+                            <span
+                                class="project-dot"
+                                style="background: <%= project.color || '#5ee0a0' %>;"
+                            ></span>
+
+                            <%= project.name %>
+
+                        </a>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <div class="project">
+                        No projects yet
+                    </div>
+
+                <% } %>
+
+            </div>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <div class="progress-title">
+
+                    <span>
+                        Get Started
+                    </span>
+
+                    <span>
+                        3/5 Completed
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN
+        ========================================== -->
+
+        <main class="main">
+
+
+            <!-- TOP BAR -->
+
+            <div class="topbar">
+
+                <div class="page-title">
+
+                    <button
+                        class="mobile-menu"
+                        id="mobileMenu"
+                        type="button"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div>
+
+                        <h1>
+                            Home
+                        </h1>
+
+                        <p>
+                            Monitor all of your tasks here
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="top-actions">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-box">
+
+                        <span class="search-icon">
+                            ⌕
+                        </span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search anything"
+                        >
+
+                        <span class="shortcut">
+                            Ctrl F
+                        </span>
+
+                    </div>
+
+
+                    <!-- SETTINGS -->
+
+                    <button
+                        class="icon-btn"
+                        type="button"
+                        title="Settings"
+                    >
+                        ⚙
+                    </button>
+
+
+                    <!-- HELP -->
+
+                    <button
+                        class="icon-btn"
+                        type="button"
+                        title="Help"
+                    >
+                        ?
+                    </button>
+
+
+                    <!-- USER -->
+
+                    <div
+                        class="user-avatar"
+                        title="<%= userName || 'User' %>"
+                    >
+
+                        <%
+                            const displayName = userName || "User";
+
+                            const initials = displayName
+                                .split(" ")
+                                .filter(Boolean)
+                                .map(name => name.charAt(0))
+                                .slice(0, 2)
+                                .join("")
+                                .toUpperCase();
+                        %>
+
+                        <%= initials %>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 STATISTICS
+            ========================================== -->
+
+            <section class="stats">
+
+
+                <!-- TOTAL TASKS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Total Tasks
+                        </span>
+
+                        <span class="stat-change">
+                            ●
+                        </span>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <%= totalTasks %>
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLETED TASKS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Completed Tasks
+                        </span>
+
+                        <span class="stat-change">
+                            ↑
+                        </span>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <%= completedTasks %>
+                    </div>
+
+                </div>
+
+
+                <!-- PENDING TASKS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Pending Tasks
+                        </span>
+
+                        <span class="stat-change orange">
+                            ↓
+                        </span>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <%= pendingTasks %>
+                    </div>
+
+                </div>
+
+
+                <!-- OVERDUE TASKS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Overdue Tasks
+                        </span>
+
+                        <span class="stat-change orange">
+                            !
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="stat-number"
+                        id="overdueCount"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 MAIN CONTENT
+            ========================================== -->
+
+            <div class="content-grid">
+
+
+                <!-- =====================================
+                     MY TASKS
+                ====================================== -->
+
+                <section
+                    class="panel"
+                    id="tasks"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                My Tasks
+                            </h2>
+
+                            <p>
+                                Your latest tasks and deadlines
+                            </p>
+
+                        </div>
+
+
+                        <div class="task-controls">
+
+                            <select
+                                id="sortSelect"
+                                class="task-select"
+                            >
+
+                                <option value="newest">
+                                    Newest
+                                </option>
+
+                                <option value="oldest">
+                                    Oldest
+                                </option>
+
+                                <option value="priority">
+                                    Priority
+                                </option>
+
+                                <option value="dueDate">
+                                    Due Date
+                                </option>
+
+                            </select>
+
+
+                            <button
+                                class="panel-action"
+                                type="button"
+                                onclick="document.getElementById('taskForm').scrollIntoView({ behavior: 'smooth' })"
+                            >
+                                + Add Task
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILTER BUTTONS -->
+
+                    <div
+                        style="
+                            padding: 12px 12px 0;
+                            display: flex;
+                            gap: 7px;
+                        "
+                    >
+
+                        <button
+                            class="filter-btn active"
+                            data-filter="all"
+                            type="button"
+                        >
+                            All
+                        </button>
+
+
+                        <button
+                            class="filter-btn"
+                            data-filter="Pending"
+                            type="button"
+                        >
+                            Pending
+                        </button>
+
+
+                        <button
+                            class="filter-btn"
+                            data-filter="Completed"
+                            type="button"
+                        >
+                            Completed
+                        </button>
+
+                    </div>
+
+
+                    <!-- TASK LIST -->
+
+                    <div
+                        class="task-list"
+                        id="taskList"
+                    >
+
+                        <% if (!tasks || tasks.length === 0) { %>
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    ✓
+                                </div>
+
+                                <h3>
+                                    No tasks yet
+                                </h3>
+
+                                <p>
+                                    Create your first task to get started.
+                                </p>
+
+                            </div>
+
+                        <% } else { %>
+
+
+                            <% tasks.forEach(task => { %>
+
+                                <%
+                                    const dueDate = task.dueDate
+                                        ? new Date(task.dueDate)
+                                        : null;
+
+                                    const today = new Date();
+
+                                    today.setHours(
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                    );
+
+                                    if (dueDate) {
+                                        dueDate.setHours(
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        );
+                                    }
+
+                                    const isOverdue =
+                                        dueDate &&
+                                        dueDate < today &&
+                                        task.status !== "Completed";
+
+                                    const priority =
+                                        task.priority || "Medium";
+
+                                    const status =
+                                        task.status || "Pending";
+                                %>
+
+
+                                <!-- TASK CARD -->
+
+                                <div
+                                    class="task-card"
+                                    data-status="<%= status %>"
+                                    data-title="<%= (task.title || '').toLowerCase() %>"
+                                    data-priority="<%= priority %>"
+                                    data-created="<%= task.createdAt || '' %>"
+                                    data-due="<%= task.dueDate || '' %>"
+                                >
+
+
+                                    <div class="task-main">
+
+
+                                        <!-- CHECK -->
+
+                                        <div
+                                            class="task-check <%= status === 'Completed' ? 'completed' : '' %>"
+                                        >
+
+                                            <% if (status === "Completed") { %>
+                                                ✓
+                                            <% } %>
+
+                                        </div>
+
+
+                                        <!-- TASK INFO -->
+
+                                        <div class="task-info">
+
+
+                                            <div class="task-title">
+                                                <%= task.title %>
+                                            </div>
+
+
+                                            <% if (task.description) { %>
+
+                                                <div class="task-description">
+                                                    <%= task.description %>
+                                                </div>
+
+                                            <% } %>
+
+
+                                            <div class="task-details">
+
+
+                                                <!-- PRIORITY -->
+
+                                                <span
+                                                    class="task-priority <%= priority.toLowerCase() %>"
+                                                >
+                                                    <%= priority %>
+                                                </span>
+
+
+                                                <!-- STATUS -->
+
+                                                <span
+                                                    class="task-status <%= status.toLowerCase() %>"
+                                                >
+                                                    <%= status %>
+                                                </span>
+
+
+                                                <!-- DUE DATE -->
+
+                                                <% if (task.dueDate && dueDate) { %>
+
+                                                    <span class="task-separator">
+                                                        •
+                                                    </span>
+
+                                                    <span
+                                                        class="task-due <%= isOverdue ? 'overdue' : '' %>"
+                                                    >
+
+                                                        <% if (isOverdue) { %>
+
+                                                            ⚠ Overdue
+
+                                                        <% } else { %>
+
+                                                            Due
+
+                                                        <% } %>
+
+                                                        <%= dueDate.toLocaleDateString() %>
+
+                                                    </span>
+
+                                                <% } %>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- TASK ACTIONS -->
+
+                                    <div class="task-actions">
+
+
+                                        <!-- EDIT -->
+
+                                        <a
+                                            href="/tasks/<%= task._id %>/edit"
+                                            class="task-action-btn"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <!-- COMPLETE -->
+
+                                        <% if (status !== "Completed") { %>
+
+                                            <form
+                                                action="/tasks/<%= task._id %>/complete"
+                                                method="POST"
+                                            >
+
+                                                <button
+                                                    type="submit"
+                                                    class="task-action-btn complete"
+                                                >
+                                                    ✓ Complete
+                                                </button>
+
+                                            </form>
+
+                                        <% } %>
+
+
+                                        <!-- DELETE -->
+
+                                        <form
+                                            action="/tasks/<%= task._id %>/delete"
+                                            method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this task?');"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="task-action-btn delete"
+                                            >
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        <% } %>
+
+
+                        <!-- NO SEARCH RESULTS -->
+
+                        <div
+                            id="noResults"
+                            class="empty-state"
+                            style="display: none;"
+                        >
+
+                            <div class="empty-icon">
+                                🔎
+                            </div>
+
+                            <h3>
+                                No matching tasks
+                            </h3>
+
+                            <p>
+                                Try another search or filter.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                     PROJECTS
+                ====================================== -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Projects
+                            </h2>
+
+                            <p>
+                                Organize your work
+                            </p>
+
+                        </div>
+
+
+                        <a
+                            href="/projects/new"
+                            class="panel-action"
+                        >
+                            + New
+                        </a>
+
+                    </div>
+
+
+                    <div class="projects-grid">
+
+
+                        <!-- NEW PROJECT -->
+
+                        <a
+                            href="/projects/new"
+                            class="project-card new-project"
+                        >
+
+                            <div class="new-project-icon">
+                                +
+                            </div>
+
+                            <span>
+                                New Project
+                            </span>
+
+                        </a>
+
+
+                        <!-- PROJECTS FROM MONGODB -->
+
+                        <% if (projects && projects.length > 0) { %>
+
+
+                            <% projects.forEach(project => { %>
+
+                                <a
+                                    href="/projects/<%= project._id %>"
+                                    class="project-card"
+                                >
+
+                                    <div
+                                        class="project-card-icon"
+                                        style="background: <%= project.color || '#5b8cff' %>;"
+                                    >
+                                        <%= project.name.charAt(0).toUpperCase() %>
+                                    </div>
+
+
+                                    <h3>
+                                        <%= project.name %>
+                                    </h3>
+
+
+                                    <p>
+                                        <%= project.description || "No description" %>
+                                    </p>
+
+                                </a>
+
+                            <% }) %>
+
+
+                        <% } else { %>
+
+
+                            <div
+                                class="project-card"
+                                style="
+                                    grid-column: 1 / -1;
+                                    text-align: center;
+                                "
+                            >
+
+                                <div
+                                    class="project-card-icon"
+                                    style="
+                                        margin-left: auto;
+                                        margin-right: auto;
+                                    "
+                                >
+                                    📁
+                                </div>
+
+                                <h3>
+                                    No Projects Yet
+                                </h3>
+
+                                <p>
+                                    Create your first project.
+                                </p>
+
+                            </div>
+
+
+                        <% } %>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =====================================
+                 LOWER CONTENT
+            ====================================== -->
+
+            <div class="lower-grid">
+
+
+                <!-- ADD TASK -->
+
+                <section
+                    class="panel"
+                    id="taskForm"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Add New Task
+                            </h2>
+
+                            <p>
+                                Create a task and keep moving forward.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-add">
+
+                        <form
+                            action="/tasks"
+                            method="POST"
+                        >
+
+                            <input
+                                type="text"
+                                name="title"
+                                class="input"
+                                placeholder="Task title..."
+                                required
+                            >
+
+
+                            <textarea
+                                name="description"
+                                class="input"
+                                placeholder="Description..."
+                            ></textarea>
+
+
+                            <div class="form-row">
+
+                                <select
+                                    name="priority"
+                                    class="input"
+                                >
+
+                                    <option value="Low">
+                                        Low Priority
+                                    </option>
+
+                                    <option
+                                        value="Medium"
+                                        selected
+                                    >
+                                        Medium Priority
+                                    </option>
+
+                                    <option value="High">
+                                        High Priority
+                                    </option>
+
+                                </select>
+
+
+                                <input
+                                    type="date"
+                                    name="dueDate"
+                                    class="input"
+                                >
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="add-task-btn"
+                            >
+                                + Add Task
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PRIVATE NOTEPAD -->
+
+                <section class="panel notepad">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Private Notepad
+                            </h2>
+
+                            <p>
+                                Keep quick notes while you work.
+                            </p>
+
+                        </div>
+
+                        <span>
+                            🔒
+                        </span>
+
+                    </div>
+
+
+                    <textarea
+                        id="notepad"
+                        placeholder="Write down anything here..."
+                    ></textarea>
+
+
+                    <div class="notepad-footer">
+                        Saved locally on this device
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        /* =====================================
+           SEARCH
+        ====================================== */
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const taskCards =
+            document.querySelectorAll(".task-card");
+
+        const noResults =
+            document.getElementById("noResults");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        let currentFilter = "all";
+
+
+        function filterTasks() {
+
+            const searchTerm =
+                searchInput.value
+                    .toLowerCase()
+                    .trim();
+
+            let visibleTasks = 0;
+
+
+            taskCards.forEach(task => {
+
+                const title =
+                    task.dataset.title || "";
+
+                const status =
+                    task.dataset.status || "";
+
+
+                const matchesSearch =
+                    title.includes(searchTerm);
+
+
+                const matchesFilter =
+                    currentFilter === "all" ||
+                    status === currentFilter;
+
+
+                if (
+                    matchesSearch &&
+                    matchesFilter
+                ) {
+
+                    task.style.display = "block";
+
+                    visibleTasks++;
+
+                } else {
+
+                    task.style.display = "none";
+
+                }
+
+            });
+
+
+            if (
+                taskCards.length > 0 &&
+                visibleTasks === 0
+            ) {
+
+                noResults.style.display = "block";
+
+            } else {
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterTasks
+        );
+
+
+        /* =====================================
+           FILTER
+        ====================================== */
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove("active");
+                    });
+
+
+                    this.classList.add("active");
+
+
+                    currentFilter =
+                        this.dataset.filter;
+
+
+                    filterTasks();
+
+                }
+            );
+
+        });
+
+
+        /* =====================================
+           SORT
+        ====================================== */
+
+        const sortSelect =
+            document.getElementById("sortSelect");
+
+
+        sortSelect.addEventListener(
+            "change",
+            function () {
+
+                const sortType =
+                    this.value;
+
+
+                const taskList =
+                    document.getElementById("taskList");
+
+
+                const tasks =
+                    Array.from(
+                        taskList.querySelectorAll(
+                            ".task-card"
+                        )
+                    );
+
+
+                tasks.sort((a, b) => {
+
+                    if (sortType === "newest") {
+
+                        return (
+                            new Date(b.dataset.created) -
+                            new Date(a.dataset.created)
+                        );
+
+                    }
+
+
+                    if (sortType === "oldest") {
+
+                        return (
+                            new Date(a.dataset.created) -
+                            new Date(b.dataset.created)
+                        );
+
+                    }
+
+
+                    if (sortType === "priority") {
+
+                        const priorityOrder = {
+                            High: 1,
+                            Medium: 2,
+                            Low: 3
+                        };
+
+
+                        return (
+                            priorityOrder[a.dataset.priority] -
+                            priorityOrder[b.dataset.priority]
+                        );
+
+                    }
+
+
+                    if (sortType === "dueDate") {
+
+                        const dateA =
+                            a.dataset.due
+                                ? new Date(a.dataset.due)
+                                : new Date("9999-12-31");
+
+
+                        const dateB =
+                            b.dataset.due
+                                ? new Date(b.dataset.due)
+                                : new Date("9999-12-31");
+
+
+                        return dateA - dateB;
+
+                    }
+
+
+                    return 0;
+
+                });
+
+
+                tasks.forEach(task => {
+                    taskList.appendChild(task);
+                });
+
+            }
+        );
+
+
+        /* =====================================
+           OVERDUE COUNT
+        ====================================== */
+
+        function updateOverdueCount() {
+
+            const today =
+                new Date();
+
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            let overdue = 0;
+
+
+            taskCards.forEach(task => {
+
+                const status =
+                    task.dataset.status;
+
+                const due =
+                    task.dataset.due;
+
+
+                if (
+                    due &&
+                    status !== "Completed"
+                ) {
+
+                    const dueDate =
+                        new Date(due);
+
+
+                    dueDate.setHours(
+                        0,
+                        0,
+                        0,
+                        0
+                    );
+
+
+                    if (dueDate < today) {
+                        overdue++;
+                    }
+
+                }
+
+            });
+
+
+            document.getElementById(
+                "overdueCount"
+            ).textContent = overdue;
+
+        }
+
+
+        updateOverdueCount();
+
+
+        /* =====================================
+           MOBILE SIDEBAR
+        ====================================== */
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+
+        mobileMenu.addEventListener(
+            "click",
+            function () {
+
+                sidebar.classList.toggle("open");
+
+            }
+        );
+
+
+        /* =====================================
+           LOCAL NOTEPAD
+        ====================================== */
+
+        const notepad =
+            document.getElementById("notepad");
+
+
+        const savedNote =
+            localStorage.getItem(
+                "taskflowNote"
+            );
+
+
+        if (savedNote) {
+            notepad.value = savedNote;
+        }
+
+
+        notepad.addEventListener(
+            "input",
+            function () {
+
+                localStorage.setItem(
+                    "taskflowNote",
+                    this.value
+                );
+
+            }
+        );
+
+
+        /* =====================================
+           KEYBOARD SEARCH
+        ====================================== */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.ctrlKey &&
+                    event.key.toLowerCase() === "f"
+                ) {
+
+                    event.preventDefault();
+
+                    searchInput.focus();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title><%= project.name %> - TaskFlow</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ==========================================
+             BACK TO DASHBOARD
+        ========================================== -->
+
+        <a href="/" class="back">
+            ← Back to Dashboard
+        </a>
+
+
+        <!-- ==========================================
+             PROJECT HEADER
+        ========================================== -->
+
+        <section class="project-header">
+
+            <div class="project-title">
+
+                <!-- Project Icon -->
+
+                <div
+                    class="project-icon"
+                    style="background-color: <%= project.color %>;"
+                >
+                    <%= project.name.charAt(0).toUpperCase() %>
+                </div>
+
+
+                <!-- Project Information -->
+
+                <div>
+
+                    <h1>
+                        <%= project.name %>
+                    </h1>
+
+                    <p class="description">
+                        <%= project.description || "No description" %>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 PROJECT STATISTICS
+            ========================================== -->
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <strong>
+                        <%= totalTasks %>
+                    </strong>
+
+                    <span>
+                        Total Tasks
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>
+                        <%= completedTasks %>
+                    </strong>
+
+                    <span>
+                        Completed
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>
+                        <%= pendingTasks %>
+                    </strong>
+
+                    <span>
+                        Pending
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             PROJECT TASKS
+        ========================================== -->
+
+        <section>
+
+            <div class="tasks-header">
+
+                <h2>
+                    Project Tasks
+                </h2>
+
+            </div>
+
+
+            <% if (tasks.length === 0) { %>
+
+                <!-- ======================================
+                     NO TASKS
+                ======================================= -->
+
+                <div class="empty">
+
+                    <h3>
+                        No tasks in this project yet.
+                    </h3>
+
+                    <p>
+                        Go back to the dashboard and
+                        create a task for this project.
+                    </p>
+
+                </div>
+
+
+            <% } else { %>
+
+                <!-- ======================================
+                     TASK LIST
+                ======================================= -->
+
+                <% tasks.forEach(task => { %>
+
+                    <div class="task-card">
+
+                        <h3>
+                            <%= task.title %>
+                        </h3>
+
+
+                        <p class="task-description">
+                            <%= task.description || "No description" %>
+                        </p>
+
+
+                        <!-- Task Information -->
+
+                        <div class="task-meta">
+
+                            <span class="badge">
+                                Priority:
+                                <%= task.priority %>
+                            </span>
+
+
+                            <span class="badge">
+                                Status:
+                                <%= task.status %>
+                            </span>
+
+
+                            <% if (task.dueDate) { %>
+
+                                <span class="badge">
+
+                                    Due:
+                                    <%= new Date(
+                                        task.dueDate
+                                    ).toLocaleDateString() %>
+
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <!-- Edit Task -->
+
+                        <div class="actions">
+
+                            <a
+                                href="/tasks/<%= task._id %>/edit"
+                                class="btn"
+                            >
+                                Edit Task
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            <% } %>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
